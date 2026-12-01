@@ -1,0 +1,66 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontName "Segoe UI"
+skinparam classFontSize 14
+skinparam classFontColor #1A1A1A
+skinparam classBorderColor #444444
+skinparam classBackgroundColor #FFFFFF
+skinparam arrowColor #555555
+skinparam packageBorderColor #999999
+skinparam packageBackgroundColor #FCFCFC
+skinparam packageFontColor #1A1A1A
+skinparam nodesep 14
+skinparam ranksep 36
+skinparam dpi 300
+hide stereotype
+hide members
+hide circle
+left to right direction
+
+package "data.repository" as impl {
+  class LightingRepositoryImpl
+  class WeatherRepositoryImpl
+  class AlertRepositoryImpl
+  class AuthRepositoryImpl
+}
+
+package "data.source" as source {
+  interface LightingLocalDataSource
+  interface LightingRemoteDataSource
+  interface WeatherRemoteDataSource
+  class RoomLightingLocalDataSource
+  class RetrofitLightingRemoteDataSource
+  class OpenMeteoWeatherDataSource
+}
+
+package "data.local і data.device" as local {
+  interface LightDeviceDao
+  interface AlertEventDao
+  class AlertSettingsStore
+  class TokenStore
+}
+
+package "сховище та мережа" as infra {
+  class Room
+  class LightingApiService
+  class OpenMeteoApi
+}
+
+LightingRepositoryImpl --> LightingLocalDataSource
+LightingRepositoryImpl --> LightingRemoteDataSource
+WeatherRepositoryImpl --> WeatherRemoteDataSource
+AlertRepositoryImpl --> AlertEventDao
+AlertRepositoryImpl --> AlertSettingsStore
+AuthRepositoryImpl --> TokenStore
+
+RoomLightingLocalDataSource ..|> LightingLocalDataSource
+RetrofitLightingRemoteDataSource ..|> LightingRemoteDataSource
+OpenMeteoWeatherDataSource ..|> WeatherRemoteDataSource
+
+RoomLightingLocalDataSource --> LightDeviceDao
+RetrofitLightingRemoteDataSource --> LightingApiService
+OpenMeteoWeatherDataSource --> OpenMeteoApi
+LightDeviceDao --> Room
+@enduml

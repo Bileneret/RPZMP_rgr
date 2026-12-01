@@ -1,0 +1,68 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam defaultFontColor #1A1A1A
+skinparam componentStyle rectangle
+skinparam componentBorderColor #444444
+skinparam componentBackgroundColor #FFFFFF
+skinparam arrowColor #555555
+skinparam packageBorderColor #999999
+skinparam packageBackgroundColor #FCFCFC
+skinparam packageFontColor #1A1A1A
+skinparam nodesep 18
+skinparam ranksep 30
+skinparam dpi 160
+hide stereotype
+top to bottom direction
+
+actor "Користувач" as user
+
+package "UI · Jetpack Compose" as ui {
+  [Екрани\n(Login, Devices, Monitoring,\nAnalytics, Alerts, About)] as screens
+  [ViewModel\nStateFlow + UiState] as vm
+  [Navigation Compose\n4 вкладки + about] as nav
+}
+
+package "Domain" as domain {
+  [Моделі\nLightDevice, SensorReading,\nAlertEvent, EnergySummary] as models
+  [Бізнес-логіка\nThresholdEngine, EnergyAnalytics,\nLightingAdvisor, GeoCalculator] as logic
+  [Інтерфейси репозиторіїв\nLighting, Sensor, Alert,\nWeather, Energy, Auth] as repos
+}
+
+package "Data" as data {
+  [Room\nDAO + Entity] as room
+  [Retrofit + Gson\nLighting API] as retrofit
+  [SensorManager\ncallbackFlow] as sensors
+  [SharedPreferences\nтокен, пороги, кеш] as prefs
+  [WorkManager\nнагадування] as work
+}
+
+package "Зовнішні джерела" as external {
+  [Mock-сервер\n:8082] as mock
+  [Open-Meteo\nпогода] as weather
+  [Сенсори телефона] as hw
+}
+
+user --> screens
+screens --> nav
+screens --> vm
+vm --> repos
+vm --> logic
+repos --> room
+repos --> retrofit
+repos --> sensors
+repos --> prefs
+logic --> models
+vm --> models
+retrofit --> mock
+retrofit --> weather
+sensors --> hw
+repos --> work
+
+note right of vm
+  ViewModel не знає про Room і Retrofit:
+  залежить лише від інтерфейсів domain.
+end note
+@enduml

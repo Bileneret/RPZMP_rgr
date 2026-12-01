@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classFontName "Segoe UI"
+skinparam classFontSize 14
+skinparam classFontColor #1A1A1A
+skinparam classBorderColor #444444
+skinparam classBackgroundColor #FFFFFF
+skinparam arrowColor #555555
+skinparam defaultTextAlignment left
+skinparam nodesep 60
+skinparam ranksep 40
+skinparam dpi 300
+hide circle
+hide stereotype
+left to right direction
+
+entity "light_devices" as devices {
+  * id : INTEGER <<PK>>
+  --
+  name : TEXT
+  zone : TEXT
+  powerW : INTEGER
+  isPoweredOn : INTEGER
+  latitude : REAL
+  longitude : REAL
+  lastUpdatedAt : INTEGER
+}
+
+entity "alert_events" as alerts {
+  * id : INTEGER <<PK, autoincrement>>
+  --
+  sensorType : TEXT
+  title : TEXT
+  message : TEXT
+  value : REAL
+  level : TEXT
+  status : TEXT
+  source : TEXT
+  createdAt : INTEGER
+}
+
+note bottom of devices
+  Таблиця кешу світильників.
+  Первинний ключ збігається з id
+  на mock-сервері, тому синхронізація
+  виконується через upsert.
+end note
+
+note bottom of alerts
+  Журнал подій. Enum-значення
+  зберігаються рядками, тому схема
+  не залежить від порядку констант.
+  Вибірка сортується за createdAt.
+end note
+
+devices ||..o{ alerts : "логічний зв'язок через sensorType (без FK)"
+@enduml

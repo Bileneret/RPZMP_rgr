@@ -1,0 +1,74 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontName "Segoe UI"
+skinparam classFontSize 13
+skinparam classFontColor #1A1A1A
+skinparam classBorderColor #444444
+skinparam classBackgroundColor #FFFFFF
+skinparam packageBorderColor #999999
+skinparam packageBackgroundColor #FCFCFC
+skinparam defaultTextAlignment left
+skinparam nodesep 14
+skinparam ranksep 22
+skinparam dpi 220
+hide stereotype
+hide empty members
+top to bottom direction
+package "domain.model" as model {
+  class LightDevice {
+    +id: Long
+    +name: String
+    +zone: String
+    +powerW: Int
+    +isPoweredOn: Boolean
+    +latitude: Double
+    +longitude: Double
+    +lastUpdatedAt: Long
+  }
+  class SensorReading {
+    +type: SensorType
+    +x: Float
+    +y: Float
+    +z: Float
+    +timestamp: Long
+    +magnitude: Float
+  }
+  class SensorThreshold {
+    +type: SensorType
+    +enabled: Boolean
+    +min: Float
+    +max: Float
+    +violation(value)
+  }
+  class AlertEvent {
+    +id: Long
+    +sensorType: SensorType
+    +title: String
+    +message: String
+    +level: AlertLevel
+    +status: AlertStatus
+    +createdAt: Long
+  }
+  class WeatherInsight {
+    +temperatureC: Double
+    +cloudCoverPercent: Int
+    +isDay: Boolean
+    +daylightPercent: Int
+  }
+  class EnergySummary {
+    +days: Int
+    +points: List<EnergyPoint>
+    +zones: List<ZoneEnergy>
+    +totalKwh: Double
+    +movingAverage(window)
+  }
+  class LightingTotals {
+    +count: Int
+    +activeCount: Int
+    +activePowerW: Int
+    +totalPowerW: Int
+  }
+}
+@enduml

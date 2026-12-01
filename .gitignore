@@ -1,0 +1,78 @@
+# Built application files
+*.apk
+*.aar
+*.aab
+*.ap_
+*.dex
+
+# Java class files
+*.class
+
+# Generated build output
+bin/
+gen/
+out/
+build/
+app/build/
+*/build/
+.gradle/
+buildOutputCleanup/
+.kotlin/
+
+# Local configuration (SDK path, Maps API key, machine-specific settings)
+local.properties
+
+# Proguard / temporary diagnostics
+proguard/
+*.log
+hs_err_pid*.log
+replay_pid*.log
+ui.xml
+*.hprof
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+
+# CMake / native builds
+.cxx/
+.externalNativeBuild/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Signing files
+*.jks
+keystore.properties
+*.keystore
+
+# Educational material and reports
+/PW_*.pdf
+/RGR RPZMP.pdf
+*.docx
+*.pptx
+
+# Internal working documents
+/PLAN.md
+/BUG.md
+/BUG_2.md
+/docs/render/
+/docs/rgr_text.txt
+/docs/DEFENSE.md
+/tools/build_rgr_docx.py
+/tools/build_presentation.py
+/tools/build_report.py
+
+# Mock-server runtime state and fault mode (regenerated on start)
+/tools/server_state.json
+/tools/fault_mode.json
+/tools/*.tmp
+
+
+# Compiled report and presentation PDFs
+/ТВ-32_*.pdf

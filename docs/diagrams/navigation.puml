@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1A1A1A
+skinparam componentStyle rectangle
+skinparam componentBorderColor #444444
+skinparam componentBackgroundColor #FFFFFF
+skinparam arrowColor #555555
+skinparam nodesep 20
+skinparam ranksep 34
+skinparam dpi 300
+hide stereotype
+left to right direction
+
+[Mock-сервер\nперевірка токена] as auth
+[LoginScreen] as login
+[NavHost\nstartDestination = devices] as host
+
+package "нижня панель (4 вкладки)" as bar {
+  [devices\nСвітильники] as devices
+  [monitoring\nМоніторинг] as monitoring
+  [analytics\nАналітика] as analytics
+  [alerts\nСповіщення] as alerts
+}
+
+[about\nПро застосунок] as about
+
+login --> auth : запит токена
+login --> host : сесія відновлена
+host --> devices
+host --> monitoring
+host --> analytics
+host --> alerts
+devices --> about : кнопка «Про застосунок»
+about --> devices : Back / popBackStack
+
+note bottom of bar
+  Вкладки переходять одна в одну з
+  saveState = true і restoreState = true,
+  тому прокрутка та вибір зберігаються.
+end note
+
+note right of about
+  На маршруті about нижня панель
+  прихована; Back повертає до devices.
+end note
+@enduml

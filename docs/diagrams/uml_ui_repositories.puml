@@ -1,0 +1,71 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontName "Segoe UI"
+skinparam classFontSize 14
+skinparam classFontColor #1A1A1A
+skinparam classBorderColor #444444
+skinparam classBackgroundColor #FFFFFF
+skinparam classArrowColor #555555
+skinparam packageBorderColor #999999
+skinparam packageBackgroundColor #FCFCFC
+skinparam packageFontColor #1A1A1A
+skinparam nodesep 16
+skinparam ranksep 30
+skinparam dpi 300
+hide stereotype
+hide members
+left to right direction
+
+package "ui.viewmodel" as vm {
+  class LoginViewModel
+  class DeviceListViewModel
+  class MonitoringViewModel
+  class AnalyticsViewModel
+  class AlertsViewModel
+}
+
+package "domain.repository" as api {
+  interface AuthRepository
+  interface LightingRepository
+  interface WeatherRepository
+  interface SensorRepository
+  interface EnergyRepository
+  interface AlertRepository
+}
+
+package "data.repository" as impl {
+  class AuthRepositoryImpl
+  class LightingRepositoryImpl
+  class WeatherRepositoryImpl
+  class EnergyRepositoryImpl
+  class AlertRepositoryImpl
+  class AndroidSensorRepository
+}
+
+class AppContainer
+
+LoginViewModel --> AuthRepository
+DeviceListViewModel --> LightingRepository
+DeviceListViewModel --> WeatherRepository
+DeviceListViewModel --> AuthRepository
+MonitoringViewModel --> SensorRepository
+MonitoringViewModel --> AlertRepository
+AnalyticsViewModel --> EnergyRepository
+AlertsViewModel --> AlertRepository
+
+AuthRepositoryImpl ..|> AuthRepository
+LightingRepositoryImpl ..|> LightingRepository
+WeatherRepositoryImpl ..|> WeatherRepository
+EnergyRepositoryImpl ..|> EnergyRepository
+AlertRepositoryImpl ..|> AlertRepository
+AndroidSensorRepository ..|> SensorRepository
+
+AppContainer --> AuthRepositoryImpl
+AppContainer --> LightingRepositoryImpl
+AppContainer --> WeatherRepositoryImpl
+AppContainer --> EnergyRepositoryImpl
+AppContainer --> AlertRepositoryImpl
+AppContainer --> AndroidSensorRepository
+@enduml

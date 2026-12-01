@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Іконка для сповіщень: лампа розжарювання у стилі Material. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="#FFFFFFFF">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M9,21h6v-1H9v1zM12,2C8.79,2 6,4.79 6,8c0,2.38 1.19,4.47 3,5.74V17h6v-3.26c1.81,-1.27 3,-3.36 3,-5.74 0,-3.21 -2.79,-6 -6,-6zM10,15v-1.42l-0.5,-0.35C8.03,12.35 7,10.29 7,8c0,-2.76 2.24,-5 5,-5s5,2.24 5,5c0,2.29 -1.03,4.35 -2.5,5.23l-0.5,0.35V15h-4z" />
+</vector>

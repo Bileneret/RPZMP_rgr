@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontName "Segoe UI"
+skinparam classFontSize 13
+skinparam classFontColor #1A1A1A
+skinparam classBorderColor #444444
+skinparam classBackgroundColor #FFFFFF
+skinparam packageBorderColor #999999
+skinparam packageBackgroundColor #FCFCFC
+skinparam defaultTextAlignment left
+skinparam nodesep 10
+skinparam ranksep 18
+skinparam dpi 220
+hide stereotype
+hide empty members
+left to right direction
+package "domain.logic" as logic {
+  class ThresholdEngine {
+    +evaluate(reading, threshold)
+    +reset(type)
+  }
+  class SensorTableLogic {
+    +rows(history, filter)
+  }
+  class EnergyAnalytics {
+    +summary(devices, days, today)
+    +dailyKwh(device, date)
+  }
+  class GeoCalculator {
+    +distanceMeters(pointA, pointB)
+    +findNearbyDistances(devices, point)
+  }
+  class LightingAdvisor {
+    +computeTotals(devices)
+    +recommendation(totals, weather)
+  }
+  class PowerSimulator {
+    +livePowerW: StateFlow<Int>
+  }
+}
+@enduml
