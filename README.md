@@ -1,4 +1,10 @@
+<div align="center">
+  
 # РГР (Варіант 13): Система освітлення з IoT
+
+[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://vshymanskyy.github.io/StandWithUkraine/)
+
+</div>
 
 Навчальний Android-застосунок `ua.kpi.iot_lighting.rgr` для обліку, моніторингу й керування міським освітленням. Він працює з 25 реальними адресами Кривого Рогу: показує вузли на карті, рахує енергоспоживання, читає сенсори телефона й надсилає порогові сповіщення.
 
